@@ -398,7 +398,7 @@ func Compress(tarName string, paths []string) error {
 
 		// build tar
 		if err := filepath.Walk(path, walker); err != nil {
-			fmt.Printf("failed to add %s to tar: %s\n", path, err)
+			return fmt.Errorf("failed to add %s to tar: %w", path, err)
 		}
 	}
 	return nil

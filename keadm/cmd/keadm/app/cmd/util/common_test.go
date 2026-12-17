@@ -581,6 +581,11 @@ func TestDecompressAndCompress(t *testing.T) {
 	assert.Error(t, err)
 }
 
+func TestCompressMissingSource(t *testing.T) {
+	err := Compress(filepath.Join(t.TempDir(), "out.tar.gz"), []string{filepath.Join(t.TempDir(), "missing")})
+	assert.Error(t, err)
+}
+
 func TestBuildConfig(t *testing.T) {
 	patches := gomonkey.NewPatches()
 	defer patches.Reset()
