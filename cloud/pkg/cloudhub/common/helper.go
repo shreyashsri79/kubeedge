@@ -72,7 +72,7 @@ func GetMessageDeletionTimestamp(msg *beehivemodel.Message) (*v1.Time, error) {
 // after: {namespace}/pod/{podname}
 func TrimMessage(msg *beehivemodel.Message) {
 	resource := msg.GetResource()
-	if strings.HasPrefix(resource, model.ResNode) {
+	if strings.HasPrefix(resource, model.ResNode+"/") {
 		tokens := strings.Split(resource, "/")
 		if len(tokens) < 3 {
 			klog.Warningf("event resource %s starts with node but length less than 3", resource)

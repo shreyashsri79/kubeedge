@@ -125,8 +125,6 @@ func TestGetMessageDeletionTimestamp(t *testing.T) {
 }
 
 func TestTrimMessage(t *testing.T) {
-	assert := assert.New(t)
-
 	cases := []struct {
 		name      string
 		resource  string
@@ -147,6 +145,11 @@ func TestTrimMessage(t *testing.T) {
 			resource:  "namespace/pod/test-pod-two",
 			stdResult: "namespace/pod/test-pod-two",
 		},
+		{
+			name:      "Namespace starts with node",
+			resource:  "node-tools/pod/test-pod",
+			stdResult: "node-tools/pod/test-pod",
+		},
 	}
 
 	for _, test := range cases {
@@ -154,7 +157,7 @@ func TestTrimMessage(t *testing.T) {
 			msg := beehivemodel.NewMessage("")
 			msg.SetResourceOperation(test.resource, "operation")
 			TrimMessage(msg)
-			assert.Equal(test.stdResult, msg.GetResource())
+			assert.Equal(t, test.stdResult, msg.GetResource())
 		})
 	}
 }
